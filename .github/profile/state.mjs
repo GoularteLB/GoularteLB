@@ -44,6 +44,7 @@ export function train(state, toolId) {
 
 export const totalXp = (state) => Object.values(state.xp).reduce((sum, value) => sum + value, 0);
 export const progressOf = (state) => (totalXp(state) % XP_PER_LEVEL) / XP_PER_LEVEL;
+export const xpToNext = (state) => XP_PER_LEVEL - (totalXp(state) % XP_PER_LEVEL);
 export const toolXp = (state, toolId) => state.xp[toolId];
 
 export function hourIn(date, timeZone = TIME_ZONE) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TOOLS, XP_PER_LEVEL, isNight, normalizeState, parseToolFromTitle, progressOf, totalXp, train } from '../state.mjs';
+import { TOOLS, XP_PER_LEVEL, isNight, normalizeState, xpToNext, parseToolFromTitle, progressOf, totalXp, train } from '../state.mjs';
 
 const empty = () => normalizeState({});
 
@@ -44,6 +44,7 @@ test('train rejeita ferramenta desconhecida', () => {
 test('progresso segue o XP total', () => {
   const state = normalizeState({ xp: { java: XP_PER_LEVEL * 2 + XP_PER_LEVEL / 2 } });
   assert.equal(progressOf(state), 0.5);
+  assert.equal(xpToNext(state), XP_PER_LEVEL / 2);
 });
 
 test('isNight usa o horário de Brasília', () => {
