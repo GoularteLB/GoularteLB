@@ -7,7 +7,7 @@ PORT="${1:-8080}"
 OUT=".preview"
 mkdir -p "$OUT"
 
-node .github/build-svgs.mjs images
+node .github/profile/build.mjs
 
 BODY="$(gh api markdown -f text="$(cat README.md)" -f mode=gfm -f context=GoularteLB/GoularteLB)"
 

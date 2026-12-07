@@ -1,0 +1,96 @@
+name: Pocket desk
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pocket-desk
+  cancel-in-progress: false
+
+jobs:
+  train:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'xp:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cooldown
+        id: cooldown
+        run: |
+          since="$(date -u -d '10 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          recent="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --author "$AUTHOR" \
+            --search "xp: in:title created:>$since" --json number --jq "map(select(.number != $ISSUE_NUMBER)) | length")"
+          echo "blocked=$([ "$recent" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Train
+        id: train
+        if: steps.cooldown.outputs.blocked == 'false'
+        run: node .github/profile/train.mjs
+
+      - name: Render and push
+        if: steps.train.outputs.trained == 'true'
+        run: |
+          node .github/profile/build.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/profile/state.json images/desk
+          git commit -m "chore: lucas practiced ${{ steps.train.outputs.tool }}"
+          git pull --rebase
+          git push
+
+      - name: Reply
+        if: always()
+        env:
+          BLOCKED: ${{ steps.cooldown.outputs.blocked }}
+          TRAINED: ${{ steps.train.outputs.trained }}
+          TOOL: ${{ steps.train.outputs.tool }}
+          TOOL_XP: ${{ steps.train.outputs.xp }}
+        run: |
+          if [ "$BLOCKED" = "true" ]; then
+            message="Lucas is still resting from your last session. Try again in 10 minutes."
+          elif [ "$TRAINED" = "true" ]; then
+            message="Thanks! Lucas practiced **$TOOL** (+10 XP, now at $TOOL_XP XP). The scene on the profile updates in a moment."
+          else
+            message="Unknown tool. Use one of the icons on the profile."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$message"
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
+
+  refresh:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render and push if changed
+        run: |
+          node .github/profile/build.mjs
+          git add images/desk
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh day/night scene"
+          git push
