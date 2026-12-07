@@ -6,8 +6,6 @@
   </picture>
 </p>
 
-<p align="center"><b>Click a tool</b> and Lucas practices it right away (+10 XP).</p>
-
 <p align="center">
   <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=xp:java&body=Click%20**Create**%20to%20make%20Lucas%20practice%20Java%20(%2B10%20XP).%20The%20scene%20updates%20in%20about%20a%20minute."><img src="https://skillicons.dev/icons?i=java" width="48" alt="Train Java" title="Train Java" /></a>
   <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=xp:spring&body=Click%20**Create**%20to%20make%20Lucas%20practice%20Spring%20(%2B10%20XP).%20The%20scene%20updates%20in%20about%20a%20minute."><img src="https://skillicons.dev/icons?i=spring" width="48" alt="Train Spring" title="Train Spring" /></a>
@@ -27,19 +25,28 @@
   <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=xp:git&body=Click%20**Create**%20to%20make%20Lucas%20practice%20Git%20(%2B10%20XP).%20The%20scene%20updates%20in%20about%20a%20minute."><img src="https://skillicons.dev/icons?i=git" width="48" alt="Train Git" title="Train Git" /></a>
 </p>
 
-## About
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-about-dark.svg" />
+  <img src="images/title-about-light.svg" width="100%" alt="01 / About" />
+</picture>
 
 Software Engineer with **4+ years** in the industry, building **Java** and **C#/.NET** backends shaped by Domain-Driven Design and proven by tests. On the front end I ship with React, Vue and Flutter. As a freelancer I take products end to end: domain, architecture, code and production.
 
 **Practices:** DDD · TDD · Hexagonal Architecture · SOLID · Camunda 8
 
-## Right now
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-now-dark.svg" />
+  <img src="images/title-now-light.svg" width="100%" alt="02 / Right now" />
+</picture>
 
 - Postgrad in **Data Warehouse and Business Intelligence**
 - Process orchestration with **Camunda 8** (BPMN + DMN)
 - Ingesting 5-million-row CSVs with Spring Boot and PostgreSQL
 
-## Selected work
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-work-dark.svg" />
+  <img src="images/title-work-light.svg" width="100%" alt="03 / Selected work" />
+</picture>
 
 <p align="center">
   <img src="images/project-zh.svg" width="49%" alt="ZH Solution ONE: monitoring platform for NOx sensors and catalytic efficiency systems. Client work, private." />
@@ -48,14 +55,30 @@ Software Engineer with **4+ years** in the industry, building **Java** and **C#/
   <a href="https://github.com/GoularteLB/ControleVacina"><img src="images/project-vaccine.svg" width="49%" alt="Vaccine Control Platform: extension project that manages vaccination records. View source." /></a>
 </p>
 
-## Certifications
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-certs-dark.svg" />
+  <img src="images/title-certs-light.svg" width="100%" alt="04 / Certifications" />
+</picture>
 
 <p>
   <a href="https://academy.camunda.com/path/c8-lp-developer"><img src="images/camunda.png" width="72" alt="Camunda 8 · BPMN 2.0" title="Camunda 8 · BPMN 2.0" /></a>
   <a href="https://academy.camunda.com/path/dmn-lp"><img src="images/dmn.png" width="72" alt="Camunda 8 · DMN" title="Camunda 8 · DMN" /></a>
 </p>
 
-## Let's talk
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-activity-dark.svg" />
+  <img src="images/title-activity-light.svg" width="100%" alt="05 / Activity" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GoularteLB/GoularteLB/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/GoularteLB/GoularteLB/output/snake-light.svg" width="100%" alt="A snake eating my GitHub contribution graph" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/title-contact-dark.svg" />
+  <img src="images/title-contact-light.svg" width="100%" alt="06 / Let's talk" />
+</picture>
 
 Open to freelance and remote work, in English or Portuguese.
 

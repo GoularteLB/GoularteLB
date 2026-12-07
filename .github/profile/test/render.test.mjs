@@ -14,6 +14,7 @@ test('de dia a cena mostra o balão da ferramenta atual', () => {
   assert.match(files['scene.svg'], /class="xp"/);
   assert.match(files['scene.svg'], /practicing Kafka/);
   assert.match(files['card-dark.svg'], /Practicing now/);
+  assert.match(files['card-dark.svg'], />LV 27</);
 });
 
 test('à noite a cena mostra o Zzz e o cartão avisa o horário de volta', () => {

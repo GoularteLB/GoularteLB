@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { TOOLS, XP_PER_LEVEL, isNight, levelOf, normalizeState, parseToolFromTitle, progressOf, totalXp, train } from '../state.mjs';
+import { TOOLS, XP_PER_LEVEL, isNight, normalizeState, parseToolFromTitle, progressOf, totalXp, train } from '../state.mjs';
 
 const empty = () => normalizeState({});
 
@@ -41,9 +41,8 @@ test('train rejeita ferramenta desconhecida', () => {
   assert.throws(() => train(empty(), 'cobol'), /desconhecida/);
 });
 
-test('nível e progresso seguem o XP total', () => {
+test('progresso segue o XP total', () => {
   const state = normalizeState({ xp: { java: XP_PER_LEVEL * 2 + XP_PER_LEVEL / 2 } });
-  assert.equal(levelOf(state), 2);
   assert.equal(progressOf(state), 0.5);
 });
 

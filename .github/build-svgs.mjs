@@ -476,7 +476,7 @@ save('header.svg', header());
 save('now.svg', terminal());
 save('footer.svg', footer());
 
-const sections = { about: ['01', 'About'], now: ['02', 'Right now'], work: ['03', 'Selected work'], oss: ['04', 'Open source'], stack: ['05', 'Stack'], certs: ['06', 'Certifications'], activity: ['07', 'Activity'] };
+const sections = { about: ['01', 'About'], now: ['02', 'Right now'], work: ['03', 'Selected work'], certs: ['04', 'Certifications'], activity: ['05', 'Activity'], contact: ['06', "Let's talk"] };
 for (const [k, [n, t]] of Object.entries(sections)) {
   save(`title-${k}-dark.svg`, title(n, t, 'dark'));
   save(`title-${k}-light.svg`, title(n, t, 'light'));
