@@ -11,7 +11,7 @@ const night = new Date('2026-12-08T03:00:00Z');
 
 test('de dia a cena mostra o balão da ferramenta atual', () => {
   const files = renderAll(state, day);
-  assert.deepEqual(Object.keys(files), ['scene.svg', 'card-dark.svg', 'card-light.svg']);
+  assert.deepEqual(Object.keys(files), ['scene.svg', 'card-dark.svg', 'card-light.svg', 'dialog.svg', 'choice-email.svg', 'choice-linkedin.svg', 'choice-links.svg']);
   assert.match(files['scene.svg'], /class="xp"/);
   assert.match(files['scene.svg'], /practicing Kafka/);
   assert.match(files['card-dark.svg'], /level 27/);
@@ -58,4 +58,14 @@ test('cena de Natal tem luzinhas e a largura do README acompanha', () => {
   assert.match(readme, /width="388"/);
   const regular = renderAll(state, new Date('2026-11-10T15:00:00Z'));
   assert.doesNotMatch(regular['scene.svg'], /class="la"/);
+});
+
+test('o diálogo digita cada linha e mexe a boca só enquanto fala', () => {
+  const { 'dialog.svg': dialog, 'choice-email.svg': email, 'choice-links.svg': links } = renderAll(state, day);
+  assert.match(dialog, /@keyframes t0/);
+  assert.match(dialog, /@keyframes t3/);
+  assert.match(dialog, /class="talk"/);
+  assert.match(dialog, /Shall we build something together\?|SHALL WE BUILD SOMETHING TOGETHER\?/);
+  assert.match(email, /class="arrow"/);
+  assert.doesNotMatch(links, /class="arrow"/);
 });

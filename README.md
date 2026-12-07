@@ -80,10 +80,10 @@ Software Engineer with **4+ years** in the industry, building **Java** and **C#/
   <img src="images/title-contact-light.svg" width="100%" alt="06 / Let's talk" />
 </picture>
 
-Open to freelance and remote work, in English or Portuguese.
+<img src="images/desk/dialog.svg?v=ae151d199b" width="880" alt="Lucas says: Hey, thanks for stopping by! I'm open to freelance and remote work, in English or Portuguese. Shall we build something together?" />
 
 <p>
-  <a href="mailto:goulartelucasbeluco@gmail.com"><img src="images/btn-email.svg" height="44" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/lucas-goularte-desenv/"><img src="images/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
-  <a href="https://goulartelb.github.io/link-Bio/"><img src="images/btn-links.svg" height="44" alt="Links" /></a>
+  <a href="mailto:goulartelucasbeluco@gmail.com"><img src="images/desk/choice-email.svg?v=fc0a663c93" width="176" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/lucas-goularte-desenv/"><img src="images/desk/choice-linkedin.svg?v=3f61749e7d" width="176" alt="LinkedIn" /></a>
+  <a href="https://goulartelb.github.io/link-Bio/"><img src="images/desk/choice-links.svg?v=a5a49de051" width="176" alt="Links" /></a>
 </p>

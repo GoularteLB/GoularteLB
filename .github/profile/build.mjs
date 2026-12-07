@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCard } from './card.mjs';
 import { SCENE_SCALE, buildDesk, sceneFor } from './desk.mjs';
+import { CHOICES, buildChoice, buildDialog } from './dialog.mjs';
 import { LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, progressOf, totalXp, xpToNext } from './state.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -31,6 +32,8 @@ export function renderAll(state, now) {
     'scene.svg': buildDesk({ assetsDir: ASSETS_DIR, scene: sceneFor(now), toolLabel, gain: XP_PER_TRAIN, night }),
     'card-dark.svg': buildCard({ ...stats, theme: 'dark' }),
     'card-light.svg': buildCard({ ...stats, theme: 'light' }),
+    'dialog.svg': buildDialog({ portraitDir: join(ASSETS_DIR, 'portrait') }),
+    ...Object.fromEntries(CHOICES.map((choice) => [`choice-${choice.id}.svg`, buildChoice(choice)])),
   };
 }
 
