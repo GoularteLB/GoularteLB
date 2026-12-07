@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { renderAll, stampReadme } from '../build.mjs';
+import { renderAll, sceneWidthFor, stampReadme } from '../build.mjs';
+import { SCENES, sceneFor } from '../desk.mjs';
 import { buildCard } from '../card.mjs';
 import { normalizeState } from '../state.mjs';
 
@@ -39,4 +40,22 @@ test('stampReadme troca a versão das imagens quando o conteúdo muda', () => {
   assert.doesNotMatch(first, /0123456789/);
   assert.equal(first.match(/scene\.svg\?v=[a-f0-9]+/)[0], second.match(/scene\.svg\?v=[a-f0-9]+/)[0]);
   assert.notEqual(first.match(/card-dark\.svg\?v=[a-f0-9]+/)[0], second.match(/card-dark\.svg\?v=[a-f0-9]+/)[0]);
+});
+
+test('sceneFor usa o cenário de Natal de 1º de dezembro a 6 de janeiro', () => {
+  assert.equal(sceneFor(new Date('2026-12-01T12:00:00Z')), SCENES.christmas);
+  assert.equal(sceneFor(new Date('2027-01-06T12:00:00Z')), SCENES.christmas);
+  assert.equal(sceneFor(new Date('2027-01-07T12:00:00Z')), SCENES.regular);
+  assert.equal(sceneFor(new Date('2026-11-30T12:00:00Z')), SCENES.regular);
+  assert.equal(sceneWidthFor(new Date('2026-12-24T12:00:00Z')), 388);
+});
+
+test('cena de Natal tem luzinhas e a largura do README acompanha', () => {
+  const files = renderAll(state, day);
+  assert.match(files['scene.svg'], /class="la"/);
+  assert.match(files['scene.svg'], /viewBox="0 0 194 203"/);
+  const readme = stampReadme('<img src="images/desk/scene.svg?v=abc" width="374" />', files, 388);
+  assert.match(readme, /width="388"/);
+  const regular = renderAll(state, new Date('2026-11-10T15:00:00Z'));
+  assert.doesNotMatch(regular['scene.svg'], /class="la"/);
 });

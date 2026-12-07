@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/desk/scene.svg?v=56ca953b92" width="374" alt="Pixel art Lucas at his computer desk" />
+  <img src="images/desk/scene.svg?v=1abebb61b5" width="388" alt="Pixel art Lucas at his computer desk" />
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/card-dark.svg?v=3884ba8647" />
     <img src="images/desk/card-light.svg?v=4ecb0ceba4" width="440" alt="Lucas Goularte, Software Engineer. Java and C# backends, driven by DDD and tests." />
