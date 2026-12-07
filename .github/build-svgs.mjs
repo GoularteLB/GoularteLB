@@ -477,9 +477,12 @@ save('now.svg', terminal());
 save('footer.svg', footer());
 
 const sections = { about: ['01', 'About'], now: ['02', 'Right now'], work: ['03', 'Selected work'], certs: ['04', 'Certifications'], activity: ['05', 'Activity'], contact: ['06', "Let's talk"] };
+const sectionsPt = { about: 'Sobre', now: 'Agora', work: 'Projetos', certs: 'Certificações', activity: 'Atividade', contact: 'Bora conversar' };
 for (const [k, [n, t]] of Object.entries(sections)) {
   save(`title-${k}-dark.svg`, title(n, t, 'dark'));
   save(`title-${k}-light.svg`, title(n, t, 'light'));
+  save(`title-${k}-pt-dark.svg`, title(n, sectionsPt[k], 'dark'));
+  save(`title-${k}-pt-light.svg`, title(n, sectionsPt[k], 'light'));
 }
 
 card({ file: 'project-zh.svg', n: '01', kicker: 'IOT · MONITORING', accent: C.green, name: 'ZH Solution ONE',

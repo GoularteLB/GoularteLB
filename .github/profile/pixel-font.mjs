@@ -11,16 +11,30 @@ const GLYPHS = {
   '+': '000010111010000', '#': '101111101111101', '.': '000000000000010', ' ': '000000000000000',
   ',': '000000000010100', '!': '010010010000010', '?': '110001010000010', "'": '010010000000000',
   '-': '000000111000000', '▼': '000111010000000', '▸': '100110111110100',
+  '·': '000000010000000', '★': '010111010101000', '/': '001001010100100',
 };
+
+const ACUTE = [[1, -1], [2, -2]];
+const TILDE = [[0, -1], [1, -2], [2, -2]];
+const CIRCUMFLEX = [[0, -1], [1, -2], [2, -1]];
+
+const ACCENTS = {
+  Á: ['A', ACUTE], É: ['E', ACUTE], Í: ['I', ACUTE], Ó: ['O', ACUTE], Ú: ['U', ACUTE],
+  Ã: ['A', TILDE], Õ: ['O', TILDE], Â: ['A', CIRCUMFLEX], Ê: ['E', CIRCUMFLEX], Ô: ['O', CIRCUMFLEX],
+  Ç: ['C', [[1, 5]]],
+};
+
+const dot = (x, y, color) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${color}"/>`;
 
 export const pixelTextWidth = (value) => Math.max(0, String(value).length * 4 - 1);
 
 export function pixelText(value, x, y, color) {
   return [...String(value).toUpperCase()].flatMap((char, index) => {
-    const glyph = GLYPHS[char] ?? GLYPHS[' '];
-    return [...glyph].flatMap((bit, cell) =>
-      bit === '1' ? [`<rect x="${x + index * 4 + (cell % 3)}" y="${y + Math.floor(cell / 3)}" width="1" height="1" fill="${color}"/>`] : [],
-    );
+    const [baseChar, marks] = ACCENTS[char] ?? [char, []];
+    const glyph = GLYPHS[baseChar] ?? GLYPHS[' '];
+    const left = x + index * 4;
+    const body = [...glyph].flatMap((bit, cell) => (bit === '1' ? [dot(left + (cell % 3), y + Math.floor(cell / 3), color)] : []));
+    return [...body, ...marks.map(([dx, dy]) => dot(left + dx, y + dy, color))];
   }).join('');
 }
 

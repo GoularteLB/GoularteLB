@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
+import { STRINGS } from './i18n.mjs';
 import { svgDoc } from './theme.mjs';
 
 const WIDTH = 880;
@@ -12,13 +13,6 @@ const LINE_GAP = 28;
 const CYCLE_SECONDS = 14;
 const TYPING_END = 0.42;
 const BOX = '#0D1117';
-
-export const DIALOG_LINES = Object.freeze([
-  'HEY, THANKS FOR STOPPING BY!',
-  "I'M OPEN TO FREELANCE AND REMOTE WORK,",
-  'IN ENGLISH OR PORTUGUESE.',
-  'SHALL WE BUILD SOMETHING TOGETHER?',
-]);
 
 export const CHOICES = Object.freeze([
   { id: 'email', label: 'EMAIL', selected: true },
@@ -47,8 +41,9 @@ function typedLine({ line, start, end }, index) {
   return { css, svg: `<g clip-path="url(#lines)">${scaledPixelText(line, TEXT_X, y, '#F0F6FC', TEXT_SCALE)}${cover}</g>` };
 }
 
-export function buildDialog({ portraitDir }) {
-  const lines = typingSchedule(DIALOG_LINES).map(typedLine);
+export function buildDialog({ portraitDir, lang = 'en' }) {
+  const t = STRINGS[lang];
+  const lines = typingSchedule(t.dialog).map(typedLine);
   const talking = `@keyframes talk{0%{opacity:1}${pct(TYPING_END)},100%{opacity:0}}`;
   const waiting = `@keyframes wait{0%,${pct(TYPING_END + 0.03)}{opacity:0}${pct(TYPING_END + 0.04)},100%{opacity:1}}`;
   const style = [
@@ -75,7 +70,7 @@ export function buildDialog({ portraitDir }) {
     ...lines.map((line) => line.svg),
     `<g class="wait"><g class="arrow">${scaledPixelText('▼', WIDTH - 40, HEIGHT - 34, '#F0F6FC', TEXT_SCALE)}</g></g>`,
   ].join('');
-  return svgDoc({ width: WIDTH, height: HEIGHT, label: `Lucas says: ${DIALOG_LINES.join(' ')}`, body });
+  return svgDoc({ width: WIDTH, height: HEIGHT, label: t.dialogLabel, body });
 }
 
 export function buildChoice({ label, selected }) {
