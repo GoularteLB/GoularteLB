@@ -1,4 +1,5 @@
-import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCard } from './card.mjs';
@@ -8,6 +9,16 @@ import { LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, progressOf, totalXp, xp
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const STATE_PATH = join(ROOT, '.github/profile/state.json');
 const ASSETS_DIR = join(ROOT, 'images/desk');
+const README_PATH = join(ROOT, 'README.md');
+
+const versionOf = (content) => createHash('sha256').update(content).digest('hex').slice(0, 10);
+
+export function stampReadme(readme, files) {
+  return Object.entries(files).reduce((text, [name, svg]) => {
+    const escaped = name.replace(/[.]/g, '\\.');
+    return text.replace(new RegExp(`images/desk/${escaped}(\\?v=[a-f0-9]+)?`, 'g'), `images/desk/${name}?v=${versionOf(svg)}`);
+  }, readme);
+}
 
 export function renderAll(state, now) {
   const night = isNight(now);
@@ -32,6 +43,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const files = renderAll(loadState(STATE_PATH), parseNow(process.argv.slice(2)));
     Object.entries(files).forEach(([name, svg]) => writeFileSync(join(ASSETS_DIR, name), svg));
+    writeFileSync(README_PATH, stampReadme(readFileSync(README_PATH, 'utf8'), files));
     console.log(`Gerado: ${Object.keys(files).join(', ')}`);
   } catch (error) {
     console.error(`Falha ao gerar a cena: ${error.message}`);
