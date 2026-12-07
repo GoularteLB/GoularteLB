@@ -1,10 +1,10 @@
+import { STRINGS } from './i18n.mjs';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
 import { MONO, PALETTES, SANS, esc, svgDoc, textWidth } from './theme.mjs';
 
 const WIDTH = 440;
 const HEIGHT = 406;
 const PAD = 28;
-const CHIPS = ['4+ years', 'Remote', 'PT-BR · EN'];
 
 const text = (x, y, value, { size, color, weight = 400, mono = false, spacing = 0, anchor = 'start' }) =>
   `<text x="${x}" y="${y}" font-family="${esc(mono ? MONO : SANS)}" font-size="${size}" font-weight="${weight}" fill="${color}"` +
@@ -13,8 +13,8 @@ const text = (x, y, value, { size, color, weight = 400, mono = false, spacing = 
 const rect = (x, y, width, height, { fill, stroke, radius = 0 }) =>
   `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ''}/>`;
 
-function statusPill(night, palette) {
-  const label = night ? 'Sleeping · back at 7am' : 'Available for freelance';
+function statusPill(night, palette, t) {
+  const label = night ? t.sleeping : t.available;
   const width = Math.round(textWidth(label, 15) + 44);
   const y = 170;
   const style = night
@@ -25,9 +25,9 @@ function statusPill(night, palette) {
     text(PAD + 32, y + 23, label, { size: 15, color: style.color, weight: 500 });
 }
 
-function chips(palette) {
+function chips(palette, t) {
   const y = 222;
-  return CHIPS.reduce(({ x, svg }, label) => {
+  return t.chips.reduce(({ x, svg }, label) => {
     const width = Math.round(textWidth(label, 13, true) + 18);
     const chip = rect(x + 0.5, y + 0.5, width, 27, { fill: palette.inner, stroke: palette.border, radius: 6 }) +
       text(x + 9, y + 18, label, { size: 13, color: palette.text, weight: 500, mono: true });
@@ -35,7 +35,7 @@ function chips(palette) {
   }, { x: PAD, svg: '' }).svg;
 }
 
-function menuWindow({ level, xp, progress, next, night }, palette) {
+function menuWindow({ level, xp, progress, next, night }, palette, t) {
   const x = PAD;
   const y = 300;
   const width = WIDTH - PAD * 2;
@@ -45,7 +45,7 @@ function menuWindow({ level, xp, progress, next, night }, palette) {
   const filled = Math.max(4, Math.round((inner - 4) * progress));
   const tip = night ? '' : `<rect class="tip" x="${x + 18 + filled - 4}" y="${barY + 2}" width="4" height="10" fill="${palette.tip}"/>`;
   return [
-    text(PAD, 285, 'EXPERIENCE', { size: 13, color: palette.muted, weight: 700, mono: true, spacing: 1 }),
+    text(PAD, 285, t.experience, { size: 13, color: palette.muted, weight: 700, mono: true, spacing: 1 }),
     rect(x + 1.5, y + 1.5, width - 3, height - 3, { fill: palette.window, stroke: palette.windowBorder, radius: 6 }).replace('/>', ' stroke-width="3"/>'),
     rect(x + 4.5, y + 4.5, width - 9, height - 9, { fill: 'none', stroke: palette.border, radius: 3 }),
     scaledPixelText('LV', x + 16, y + 14, palette.muted, 2),
@@ -61,24 +61,25 @@ function menuWindow({ level, xp, progress, next, night }, palette) {
   ].join('');
 }
 
-export function buildCard({ theme, level, xp, progress, next, toolLabel, night }) {
+export function buildCard({ theme, lang = 'en', level, xp, progress, next, toolLabel, night }) {
   const palette = PALETTES[theme];
+  const t = STRINGS[lang];
   if (!palette) throw new Error(`Tema desconhecido: ${theme}`);
   const body = [
     rect(0.5, 0.5, WIDTH - 1, HEIGHT - 1, { fill: palette.card, stroke: palette.border, radius: 12 }),
     text(PAD, PAD + 13, 'SOFTWARE ENGINEER', { size: 13, color: palette.muted, weight: 700, mono: true, spacing: 1.5 }),
     scaledPixelText('LUCAS', PAD, 68, palette.title, 7),
-    text(PAD, 143, 'Java and C# backends, driven by DDD and tests.', { size: 16, color: palette.text }),
-    statusPill(night, palette),
-    chips(palette),
-    menuWindow({ level, xp, progress, next, night }, palette),
+    text(PAD, 143, t.tagline, { size: 16, color: palette.text }),
+    statusPill(night, palette, t),
+    chips(palette, t),
+    menuWindow({ level, xp, progress, next, night }, palette, t),
   ].join('');
   const style = '<style>.tip{animation:tip 1s steps(2,end) infinite}@keyframes tip{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.tip{animation:none}}</style>';
-  const status = night ? 'sleeping, back at 7am' : `available for freelance, practicing ${toolLabel}`;
+  const status = night ? t.statusNight : t.statusDay(toolLabel);
   return svgDoc({
     width: WIDTH,
     height: HEIGHT,
-    label: `Lucas Goularte, Software Engineer, level ${level}, ${xp} XP, ${status}`,
+    label: t.cardLabel(level, xp, status),
     body: style + body,
   });
 }

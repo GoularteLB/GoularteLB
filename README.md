@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="README.pt-BR.md"><img src="images/desk/lang.svg?v=55629ea6a8" alt="Ler em português" /></a>
+</p>
+
 <p align="center">
   <img src="images/desk/scene.svg?v=1abebb61b5" width="388" alt="Pixel art Lucas at his computer desk" />
   <picture>
@@ -25,6 +29,7 @@
   <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=xp:git&body=Click%20**Create**%20to%20make%20Lucas%20practice%20Git%20(%2B10%20XP).%20The%20scene%20updates%20in%20about%20a%20minute."><img src="https://skillicons.dev/icons?i=git" width="48" alt="Train Git" title="Train Git" /></a>
 </p>
 
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/title-about-dark.svg" />
   <img src="images/title-about-light.svg" width="100%" alt="01 / About" />
@@ -32,7 +37,12 @@
 
 Software Engineer with **4+ years** in the industry, building **Java** and **C#/.NET** backends shaped by Domain-Driven Design and proven by tests. On the front end I ship with React, Vue and Flutter. As a freelancer I take products end to end: domain, architecture, code and production.
 
-**Practices:** DDD · TDD · Hexagonal Architecture · SOLID · Camunda 8
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/practices-dark.svg?v=1b9893b0ec" />
+    <img src="images/desk/practices-light.svg?v=a9eb171bf7" alt="Practices: DDD, TDD, Hexagonal Architecture, SOLID, Camunda 8" />
+  </picture>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/title-now-dark.svg" />
@@ -49,10 +59,22 @@ Software Engineer with **4+ years** in the industry, building **Java** and **C#/
 </picture>
 
 <p align="center">
-  <img src="images/project-zh.svg" width="49%" alt="ZH Solution ONE: monitoring platform for NOx sensors and catalytic efficiency systems. Client work, private." />
-  <img src="images/project-daf.svg" width="49%" alt="DAF: live status of trucks and their emission-control equipment. Client work, private." />
-  <img src="images/project-artif.svg" width="49%" alt="Artif: humanized AI assistant for orthodontic customer service. Client work, private." />
-  <a href="https://github.com/GoularteLB/ControleVacina"><img src="images/project-vaccine.svg" width="49%" alt="Vaccine Control Platform: extension project that manages vaccination records. View source." /></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-zh-dark.svg?v=c71b70c87e" />
+    <img src="images/desk/project-zh-light.svg?v=d06817428e" width="49%" alt="ZH Solution ONE: monitoring platform for NOx sensors and catalytic efficiency systems. Client work, private." />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-daf-dark.svg?v=00521eb343" />
+    <img src="images/desk/project-daf-light.svg?v=86a98a9ff0" width="49%" alt="DAF: live status of trucks and their emission-control equipment. Client work, private." />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-artif-dark.svg?v=5ab595dd61" />
+    <img src="images/desk/project-artif-light.svg?v=0de8458e82" width="49%" alt="Artif: humanized AI assistant for orthodontic customer service. Client work, private." />
+  </picture>
+  <a href="https://github.com/GoularteLB/ControleVacina"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-vaccine-dark.svg?v=69416c253e" />
+    <img src="images/desk/project-vaccine-light.svg?v=571d9f9dda" width="49%" alt="Vaccine Control: extension project that manages vaccination records. View source." />
+  </picture></a>
 </p>
 
 <picture>
@@ -60,9 +82,15 @@ Software Engineer with **4+ years** in the industry, building **Java** and **C#/
   <img src="images/title-certs-light.svg" width="100%" alt="04 / Certifications" />
 </picture>
 
-<p>
-  <a href="https://academy.camunda.com/path/c8-lp-developer"><img src="images/camunda.png" width="72" alt="Camunda 8 · BPMN 2.0" title="Camunda 8 · BPMN 2.0" /></a>
-  <a href="https://academy.camunda.com/path/dmn-lp"><img src="images/dmn.png" width="72" alt="Camunda 8 · DMN" title="Camunda 8 · DMN" /></a>
+<p align="center">
+  <a href="https://academy.camunda.com/path/c8-lp-developer"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-bpmn-dark.svg?v=d300748dd9" />
+    <img src="images/desk/achievement-bpmn-light.svg?v=649851960a" width="49%" alt="Achievement unlocked: Camunda 8 BPMN 2.0, Developer Knowledge" />
+  </picture></a>
+  <a href="https://academy.camunda.com/path/dmn-lp"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-dmn-dark.svg?v=64a63f3c36" />
+    <img src="images/desk/achievement-dmn-light.svg?v=764e4f7410" width="49%" alt="Achievement unlocked: Camunda 8 DMN, DMN Knowledge" />
+  </picture></a>
 </p>
 
 <picture>
@@ -80,9 +108,11 @@ Software Engineer with **4+ years** in the industry, building **Java** and **C#/
   <img src="images/title-contact-light.svg" width="100%" alt="06 / Let's talk" />
 </picture>
 
-<img src="images/desk/dialog.svg?v=ae151d199b" width="880" alt="Lucas says: Hey, thanks for stopping by! I'm open to freelance and remote work, in English or Portuguese. Shall we build something together?" />
+<p align="center">
+  <img src="images/desk/dialog.svg?v=9ad1705e0c" width="880" alt="Lucas says: Hey, thanks for stopping by! I'm open to freelance and remote work, in English or Portuguese. Shall we build something together?" />
+</p>
 
-<p>
+<p align="center">
   <a href="mailto:goulartelucasbeluco@gmail.com"><img src="images/desk/choice-email.svg?v=fc0a663c93" width="176" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/lucas-goularte-desenv/"><img src="images/desk/choice-linkedin.svg?v=3f61749e7d" width="176" alt="LinkedIn" /></a>
   <a href="https://goulartelb.github.io/link-Bio/"><img src="images/desk/choice-links.svg?v=a5a49de051" width="176" alt="Links" /></a>

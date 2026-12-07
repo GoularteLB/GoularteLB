@@ -11,7 +11,7 @@ const night = new Date('2026-12-08T03:00:00Z');
 
 test('de dia a cena mostra o balão da ferramenta atual', () => {
   const files = renderAll(state, day);
-  assert.deepEqual(Object.keys(files), ['scene.svg', 'card-dark.svg', 'card-light.svg', 'dialog.svg', 'choice-email.svg', 'choice-linkedin.svg', 'choice-links.svg']);
+  assert.ok(['scene.svg', 'card-dark.svg', 'card-light.svg', 'dialog.svg', 'choice-email.svg', 'train-hint.svg', 'practices-light.svg', 'project-zh-dark.svg', 'project-vaccine-light.svg', 'achievement-dmn-dark.svg'].every((name) => name in files));
   assert.match(files['scene.svg'], /class="xp"/);
   assert.match(files['scene.svg'], /practicing Kafka/);
   assert.match(files['card-dark.svg'], /level 27/);
@@ -68,4 +68,29 @@ test('o diálogo digita cada linha e mexe a boca só enquanto fala', () => {
   assert.match(dialog, /Shall we build something together\?|SHALL WE BUILD SOMETHING TOGETHER\?/);
   assert.match(email, /class="arrow"/);
   assert.doesNotMatch(links, /class="arrow"/);
+});
+
+test('cards de projeto e conquistas existem nos dois temas e com selo certo', () => {
+  const files = renderAll(state, day);
+  assert.match(files['project-zh-dark.svg'], /client work, private/);
+  assert.match(files['project-vaccine-light.svg'], /open source/);
+  assert.match(files['achievement-bpmn-light.svg'], /data:image\/png;base64,/);
+  assert.notEqual(files['project-daf-dark.svg'], files['project-daf-light.svg']);
+});
+
+test('gera tudo em português com acentos e botão de idioma', () => {
+  const files = renderAll(state, day);
+  assert.match(files['card-pt-dark.svg'], /Disponível para freelance/);
+  assert.match(files['dialog-pt.svg'], /Bora construir algo juntos/);
+  assert.match(files['project-zh-pt-light.svg'], /projeto de cliente/);
+  assert.match(files['lang.svg'], /Ler em português/);
+  assert.match(files['lang-pt.svg'], /Read in English/);
+  assert.notEqual(files['train-hint.svg'], files['train-hint-pt.svg']);
+});
+
+test('stampReadme versiona os arquivos em português sem tocar nos ingleses', () => {
+  const files = { 'card-dark.svg': 'a', 'card-pt-dark.svg': 'b' };
+  const out = stampReadme('images/desk/card-dark.svg images/desk/card-pt-dark.svg', files);
+  assert.match(out, /card-dark\.svg\?v=[a-f0-9]{10} /);
+  assert.match(out, /card-pt-dark\.svg\?v=[a-f0-9]{10}$/);
 });
