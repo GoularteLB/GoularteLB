@@ -1,0 +1,21 @@
+{
+  "current": "java",
+  "xp": {
+    "java": 780,
+    "spring": 640,
+    "kotlin": 230,
+    "cs": 610,
+    "dotnet": 520,
+    "react": 300,
+    "vue": 210,
+    "flutter": 190,
+    "dart": 150,
+    "postgres": 520,
+    "mysql": 280,
+    "mongodb": 240,
+    "kafka": 350,
+    "docker": 410,
+    "aws": 260,
+    "git": 700
+  }
+}
