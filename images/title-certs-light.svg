@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64" width="900" height="64" role="img" aria-label="06 Certifications">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64" width="900" height="64" role="img" aria-label="04 Certifications">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#34D399"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#2563EB"/>
@@ -20,7 +20,7 @@
     @media (prefers-reduced-motion:reduce){*{animation:none!important}.anim{display:none}}
   </style>
   <g class="rise">
-    <text class="mono" x="2" y="42" font-size="15" font-weight="600" fill="#34D399">06</text>
+    <text class="mono" x="2" y="42" font-size="15" font-weight="600" fill="#34D399">04</text>
     <text class="mono" x="30" y="42" font-size="15" fill="#94A3B8">/</text>
     <text class="sans" x="52" y="43" font-size="28" font-weight="700" letter-spacing="-.5" fill="#0F172A">Certifications</text>
   </g>

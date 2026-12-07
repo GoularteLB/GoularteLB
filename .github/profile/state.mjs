@@ -6,6 +6,7 @@ export const TOOLS = Object.freeze({
   mongodb: 'MongoDB', kafka: 'Kafka', docker: 'Docker', aws: 'AWS', git: 'Git',
 });
 
+export const LEVEL = 27;
 export const XP_PER_TRAIN = 10;
 export const XP_PER_LEVEL = 300;
 export const TIME_ZONE = 'America/Sao_Paulo';
@@ -42,8 +43,8 @@ export function train(state, toolId) {
 }
 
 export const totalXp = (state) => Object.values(state.xp).reduce((sum, value) => sum + value, 0);
-export const levelOf = (state) => Math.floor(totalXp(state) / XP_PER_LEVEL);
 export const progressOf = (state) => (totalXp(state) % XP_PER_LEVEL) / XP_PER_LEVEL;
+export const xpToNext = (state) => XP_PER_LEVEL - (totalXp(state) % XP_PER_LEVEL);
 export const toolXp = (state, toolId) => state.xp[toolId];
 
 export function hourIn(date, timeZone = TIME_ZONE) {

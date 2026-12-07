@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCard } from './card.mjs';
 import { buildDesk } from './desk.mjs';
-import { TOOLS, XP_PER_TRAIN, isNight, levelOf, loadState, progressOf, totalXp } from './state.mjs';
+import { LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, progressOf, totalXp, xpToNext } from './state.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const STATE_PATH = join(ROOT, '.github/profile/state.json');
@@ -12,7 +12,7 @@ const ASSETS_DIR = join(ROOT, 'images/desk');
 export function renderAll(state, now) {
   const night = isNight(now);
   const toolLabel = TOOLS[state.current];
-  const stats = { level: levelOf(state), xp: totalXp(state), progress: progressOf(state), toolLabel, night };
+  const stats = { level: LEVEL, xp: totalXp(state), progress: progressOf(state), next: xpToNext(state), toolLabel, night };
   return {
     'scene.svg': buildDesk({ assetsDir: ASSETS_DIR, toolLabel, gain: XP_PER_TRAIN, night }),
     'card-dark.svg': buildCard({ ...stats, theme: 'dark' }),
