@@ -51,7 +51,7 @@ jobs:
           node .github/profile/build.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/profile/state.json images/desk
+          git add .github/profile/state.json images/desk README.md
           git commit -m "chore: lucas practiced ${{ steps.train.outputs.tool }}"
           git pull --rebase
           git push
@@ -88,7 +88,7 @@ jobs:
       - name: Render and push if changed
         run: |
           node .github/profile/build.mjs
-          git add images/desk
+          git add images/desk README.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
