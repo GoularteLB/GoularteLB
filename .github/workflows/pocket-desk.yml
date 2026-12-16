@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   train:
-    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'xp:')
+    if: github.event_name == 'issues' && (startsWith(github.event.issue.title, 'xp:') || startsWith(github.event.issue.title, 'bubu:'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -36,8 +36,10 @@ jobs:
         id: cooldown
         run: |
           since="$(date -u -d '10 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          title="${ISSUE_TITLE,,}"
+          case "$title" in bubu:*) prefix="bubu:" ;; *) prefix="xp:" ;; esac
           recent="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --author "$AUTHOR" \
-            --search "xp: in:title created:>$since" --json number --jq "map(select(.number != $ISSUE_NUMBER)) | length")"
+            --search "$prefix in:title created:>$since" --json number --jq "map(select(.number != $ISSUE_NUMBER)) | length")"
           echo "blocked=$([ "$recent" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Train
@@ -47,12 +49,17 @@ jobs:
 
       - name: Render and push
         if: steps.train.outputs.trained == 'true'
+        env:
+          KIND: ${{ steps.train.outputs.kind }}
+          TOOL: ${{ steps.train.outputs.tool }}
+          MOOD: ${{ steps.train.outputs.mood }}
         run: |
           node .github/profile/build.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .github/profile/state.json images/desk README.md README.pt-BR.md
-          git commit -m "chore: lucas practiced ${{ steps.train.outputs.tool }}"
+          if [ "$KIND" = "bubu" ]; then summary="bubu got a $MOOD"; else summary="lucas practiced $TOOL"; fi
+          git commit -m "chore: $summary"
           git pull --rebase
           git push
 
@@ -61,15 +68,23 @@ jobs:
         env:
           BLOCKED: ${{ steps.cooldown.outputs.blocked }}
           TRAINED: ${{ steps.train.outputs.trained }}
+          MOOD: ${{ steps.train.outputs.mood }}
           TOOL: ${{ steps.train.outputs.tool }}
           TOOL_XP: ${{ steps.train.outputs.xp }}
         run: |
-          if [ "$BLOCKED" = "true" ]; then
+          title="${ISSUE_TITLE,,}"
+          if [ "$BLOCKED" = "true" ] && [ "${title%%:*}" = "bubu" ]; then
+            message="Bubu is still digesting your last visit. Try again in 10 minutes."
+          elif [ "$BLOCKED" = "true" ]; then
             message="Lucas is still resting from your last session. Try again in 10 minutes."
+          elif [ "$TRAINED" = "true" ] && [ "$MOOD" = "pet" ]; then
+            message="Bubu purrs. He'll show it on the profile for the next hour, unless it's night: then he's asleep."
+          elif [ "$TRAINED" = "true" ] && [ "$MOOD" = "treat" ]; then
+            message="Gone in one bite. Bubu eats it on the profile for the next hour, unless it's night: then he's asleep."
           elif [ "$TRAINED" = "true" ]; then
             message="Thanks! Lucas practiced **$TOOL** (+10 XP, now at $TOOL_XP XP). The scene on the profile updates in a moment."
           else
-            message="Unknown tool. Use one of the icons on the profile."
+            message="Unknown action. Use one of the icons on the profile."
           fi
           gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$message"
           gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
