@@ -149,22 +149,34 @@ function moon(x, y, size) {
     MOON_COLORS[bit] ? [`<rect x="${x + col * size}" y="${y + rowIndex * size}" width="${size}" height="${size}" fill="${MOON_COLORS[bit]}"/>`] : [])).join('');
 }
 
+function snores(x, y) {
+  const css = '.z{opacity:0;animation:z 4.5s ease-out infinite}.z1{animation-delay:1.5s}.z2{animation-delay:3s}' +
+    '@keyframes z{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-42px)}}' +
+    '@media (prefers-reduced-motion:reduce){.z{animation:none}.z0{opacity:1}}';
+  const svg = [0, 1, 2].map((index) => `<g class="z z${index}">${scaledPixelText('Z', x, y, '#A7F3D0', 3)}</g>`).join('');
+  return { css, svg };
+}
+
 export function buildBubuFooter(lang) {
   const t = STRINGS[lang];
   const height = 200;
   const ground = 36;
   const cat = frameSize('sleep', 3);
-  const sleeper = sprite('sleep', Math.round((STAGE_WIDTH - cat.width) / 2), height - ground - cat.height + 8, { scale: 3, seconds: 3.2, id: 'b-sleep' });
+  const catX = Math.round((STAGE_WIDTH - cat.width) / 2);
+  const catY = height - ground - cat.height + 8;
+  const sleeper = sprite('sleep', catX, catY, { scale: 3, seconds: 3.2, id: 'b-sleep' });
+  const zzz = snores(catX + cat.width - 30, catY + 6);
   const lines = [t.footer[0], t.footer[1], { text: t.footer[2], soft: true }];
   const twinkle = '.tw{animation:tw 2.4s steps(1,end) infinite}@keyframes tw{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.tw{animation:none}}';
   const body = [
-    style(sleeper.css, twinkle),
+    style(sleeper.css, twinkle, zzz.css),
     `<rect x="1" y="1" width="${STAGE_WIDTH - 2}" height="${height - 2}" fill="#0B1020" stroke="#1B2440" stroke-width="2"/>`,
     stars(STAGE_WIDTH - 120, height - ground),
     moon(STAGE_WIDTH - 90, 22, 5),
     `<rect x="2" y="${height - ground}" width="${STAGE_WIDTH - 4}" height="${ground - 2}" fill="#141B33"/>`,
     `<rect x="2" y="${height - ground}" width="${STAGE_WIDTH - 4}" height="2" fill="#26304F"/>`,
     sleeper.svg,
+    zzz.svg,
     bubble(lines, 24, 24, { scale: SCALE, tail: 'downRight' }).svg,
     text(24, height - 13, t.footerNote, { size: 12, color: '#8B949E', mono: true }),
   ].join('');

@@ -3,14 +3,14 @@
 </p>
 
 <p align="left">
-  <img src="images/desk/bubu-intro-pt.svg?v=d481de1b07" alt="O gato Bubu diz: Psst. Esse é o meu humano. Ele programa, eu supervisiono." />
+  <img src="images/desk/bubu-intro-pt.svg?v=3c7928a90e" alt="O gato Bubu diz: Psst. Esse é o meu humano. Ele programa, eu supervisiono." />
 </p>
 
 <p align="center">
   <img src="images/desk/scene.svg?v=1abebb61b5" width="388" alt="Lucas em pixel art na mesa do computador" />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/card-pt-dark.svg?v=849f01dc94" />
-    <img src="images/desk/card-pt-light.svg?v=19eba86353" width="440" alt="Lucas Goularte, Software Engineer. Backends Java e C#, guiados por DDD e testes." />
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/card-pt-dark.svg?v=841737e84f" />
+    <img src="images/desk/card-pt-light.svg?v=82f85839e2" width="440" alt="Lucas Goularte, Software Engineer. Backends Java e C#, guiados por DDD e testes." />
   </picture>
 </p>
 
@@ -66,8 +66,8 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
     <img src="images/desk/quest-2-pt-light.svg?v=8bf19a1b34" width="280" alt="Quest: Orquestração de processos com Camunda 8, BPMN + DMN. Em andamento." />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/quest-3-pt-dark.svg?v=ad4d05ef45" />
-    <img src="images/desk/quest-3-pt-light.svg?v=71577eb5dc" width="280" alt="Quest: Ingestão de CSVs de 5 milhões de linhas com Spring Boot e PostgreSQL. Em andamento. O Bubu está deitado em cima: reservado." />
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/quest-3-pt-dark.svg?v=236dbd49ef" />
+    <img src="images/desk/quest-3-pt-light.svg?v=6da24b6e83" width="280" alt="Quest: Ingestão de CSVs de 5 milhões de linhas com Spring Boot e PostgreSQL. Em andamento. O Bubu está deitado em cima: reservado." />
   </picture>
 </p>
 
@@ -110,8 +110,8 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
     <img src="images/desk/achievement-dmn-pt-light.svg?v=5d5011735d" width="49%" alt="Conquista desbloqueada: Camunda 8 DMN, conhecimento em DMN" />
   </picture></a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-secret-pt-dark.svg?v=a89ee3e407" />
-    <img src="images/desk/achievement-secret-pt-light.svg?v=f301e1b2ce" width="49%" alt="Conquista secreta: Mestre da Soneca, Bubu, invicto desde sempre" />
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-secret-pt-dark.svg?v=8f09a42836" />
+    <img src="images/desk/achievement-secret-pt-light.svg?v=2a7e05205b" width="49%" alt="Conquista secreta: Mestre da Soneca, Bubu, invicto desde sempre" />
   </picture>
 </p>
 
@@ -125,7 +125,7 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
   <img src="https://raw.githubusercontent.com/GoularteLB/GoularteLB/output/snake-light.svg" width="100%" alt="Uma cobra comendo meu gráfico de contribuições do GitHub" />
 </picture>
 
-<img src="images/desk/bubu-chase-pt.svg?v=28c17030fc" width="100%" alt="O gato Bubu correndo atrás da cobra que come o gráfico de contribuições" />
+<img src="images/desk/bubu-chase-pt.svg?v=edbe383824" width="100%" alt="O gato Bubu correndo atrás da cobra que come o gráfico de contribuições" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/title-contact-pt-dark.svg" />
@@ -137,7 +137,7 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 </p>
 
 <p align="right">
-  <img src="images/desk/bubu-meow-pt.svg?v=39ba6840b4" alt="O gato Bubu diz: Miau. Tradução: manda um email." />
+  <img src="images/desk/bubu-meow-pt.svg?v=a1200a396a" alt="O gato Bubu diz: Miau. Tradução: manda um email." />
 </p>
 
 <p align="center">
@@ -147,10 +147,10 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 </p>
 
 <p align="center">
-  <img src="images/desk/bubu-footer-pt.svg?v=b518803ceb" width="880" alt="Fim da visita. O gato Bubu foi dormir. Ele já tava dormindo." />
+  <img src="images/desk/bubu-footer-pt.svg?v=c9a454081f" width="880" alt="Fim da visita. O gato Bubu foi dormir. Ele já tava dormindo." />
 </p>
 
 <p align="center">
-  <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=bubu:pet&body=Clique%20em%20**Create**%20para%20fazer%20carinho%20no%20Bubu.%20Ele%20ronrona%20no%20perfil%20por%20uma%20hora."><img src="images/desk/paw-pet-pt.svg?v=35a0e33077" alt="Fazer carinho no Bubu" title="Fazer carinho no Bubu" /></a>
-  <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=bubu:treat&body=Clique%20em%20**Create**%20para%20dar%20um%20sach%C3%AA%20pro%20Bubu.%20Ele%20come%20no%20perfil%20por%20uma%20hora."><img src="images/desk/paw-treat-pt.svg?v=d11bb169e6" alt="Dar um sachê pro Bubu" title="Dar um sachê pro Bubu" /></a>
+  <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=bubu:pet&body=Clique%20em%20**Create**%20para%20fazer%20carinho%20no%20Bubu.%20Ele%20ronrona%20no%20perfil%20por%20uma%20hora."><img src="images/desk/paw-pet-pt.svg?v=96372f0078" alt="Fazer carinho no Bubu" title="Fazer carinho no Bubu" /></a>
+  <a href="https://github.com/GoularteLB/GoularteLB/issues/new?title=bubu:treat&body=Clique%20em%20**Create**%20para%20dar%20um%20sach%C3%AA%20pro%20Bubu.%20Ele%20come%20no%20perfil%20por%20uma%20hora."><img src="images/desk/paw-treat-pt.svg?v=ae78fec957" alt="Dar um sachê pro Bubu" title="Dar um sachê pro Bubu" /></a>
 </p>
