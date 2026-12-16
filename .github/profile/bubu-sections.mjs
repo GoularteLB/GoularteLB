@@ -4,9 +4,6 @@ import { BLUSH, CREAM, INK, bubble, bubbleSize, frameSize, sprite, still } from 
 import { MONO, PALETTES, SANS, esc, svgDoc } from './theme.mjs';
 
 const SCALE = 2;
-const QUEST_WIDTH = 280;
-const QUEST_HEADROOM = 62;
-const QUEST_CARD = 148;
 const SECRET_WIDTH = 466;
 const SECRET_HEIGHT = 88;
 const STAGE_WIDTH = 880;
@@ -41,53 +38,6 @@ export function buildBubuIntro(lang) {
   return svgDoc({ width, height, label: t.introLabel, body });
 }
 
-function questSegments(x, y, width, color) {
-  const count = 12;
-  const gap = 3;
-  const size = (width - gap * (count - 1)) / count;
-  return Array.from({ length: count }, (_, index) =>
-    `<rect class="seg" style="animation-delay:${(index * 0.18).toFixed(2)}s" x="${(x + index * (size + gap)).toFixed(2)}" y="${y}" width="${size.toFixed(2)}" height="6" fill="${color}"/>`).join('');
-}
-
-function questCard(quest, palette, t, top) {
-  const x = 2;
-  const width = QUEST_WIDTH - 4;
-  const tabWidth = pixelTextWidth(t.questTab) * SCALE + 12;
-  return [
-    `<rect x="${x}" y="${top + 4}" width="${width}" height="${QUEST_CARD - 4}" fill="#010409" fill-opacity=".35"/>`,
-    `<rect x="${x + 1}" y="${top + 1}" width="${width - 2}" height="${QUEST_CARD - 6}" fill="${palette.card}" stroke="${palette.border}" stroke-width="2"/>`,
-    `<rect x="16" y="${top - 6}" width="${tabWidth}" height="14" fill="${palette.card}"/>`,
-    scaledPixelText(t.questTab, 22, top - 3, palette.next, SCALE),
-    ...quest.title.map((line, index) => text(18, top + 40 + index * 22, line, { size: 16, color: palette.title, weight: 700 })),
-    text(18, top + 96, quest.sub, { size: 12, color: palette.muted, mono: true }),
-    questSegments(18, top + 114, QUEST_WIDTH - 36, palette.next),
-  ].join('');
-}
-
-function reservedBubu(t) {
-  const loaf = frameSize('lie', SCALE, 3);
-  const catX = QUEST_WIDTH - 22 - loaf.width;
-  const catY = QUEST_HEADROOM + 6 - loaf.height;
-  const size = bubbleSize([t.reserved], SCALE);
-  const speech = bubble([t.reserved], catX - size.width - 14, 8, { scale: SCALE, tail: 'right' });
-  return speech.svg + still('lie', catX, catY, { scale: SCALE, index: 3 });
-}
-
-export function buildQuest(index, theme, lang) {
-  const palette = PALETTES[theme];
-  const t = STRINGS[lang];
-  const quest = t.quests[index];
-  const withBubu = index === t.quests.length - 1;
-  const segCss = '.seg{opacity:.25;animation:seg 2.16s steps(1,end) infinite}@keyframes seg{0%{opacity:1}8.33%,100%{opacity:.25}}@media (prefers-reduced-motion:reduce){.seg{animation:none;opacity:.6}}';
-  const body = [
-    style(segCss),
-    questCard(quest, palette, t, QUEST_HEADROOM),
-    withBubu ? reservedBubu(t) : '',
-  ].join('');
-  const label = `${t.questTab}: ${quest.title.join(' ')}, ${quest.sub}. ${t.questLabel}.${withBubu ? ` ${t.reservedLabel}` : ''}`;
-  return svgDoc({ width: QUEST_WIDTH, height: QUEST_HEADROOM + QUEST_CARD, label, body });
-}
-
 export function buildSecretAchievement(theme, lang) {
   const colors = SECRET_COLORS[theme];
   const t = STRINGS[lang];
@@ -105,14 +55,17 @@ export function buildSecretAchievement(theme, lang) {
   return svgDoc({ width: SECRET_WIDTH, height: SECRET_HEIGHT, label: `${kicker.replace('★ ', '')}: ${name}, ${detail}`, body });
 }
 
-export function buildBubuChase(lang) {
+const CHASE_SECONDS_PER_PX = 9 / STAGE_WIDTH;
+
+export function buildBubuChase(lang, width = STAGE_WIDTH) {
   const t = STRINGS[lang];
   const runner = frameSize('run', SCALE);
+  const seconds = Number(Math.max(4, width * CHASE_SECONDS_PER_PX).toFixed(1));
   const height = runner.height + 10;
   const cat = sprite('run', 0, height - 4 - runner.height, { scale: SCALE, seconds: 0.6, id: 'b-run' });
-  const chase = `.chase{animation:chase 9s linear infinite}@keyframes chase{from{transform:translateX(-${runner.width}px)}to{transform:translateX(${STAGE_WIDTH}px)}}@media (prefers-reduced-motion:reduce){.chase{animation:none;transform:translateX(${STAGE_WIDTH / 2}px)}}`;
-  const body = [style(cat.css, chase), dashedLine(height - 3, STAGE_WIDTH), `<g class="chase">${cat.svg}</g>`].join('');
-  return svgDoc({ width: STAGE_WIDTH, height, label: t.chaseLabel, body });
+  const chase = `.chase{animation:chase ${seconds}s linear infinite}@keyframes chase{from{transform:translateX(-${runner.width}px)}to{transform:translateX(${width}px)}}@media (prefers-reduced-motion:reduce){.chase{animation:none;transform:translateX(${width / 2}px)}}`;
+  const body = [style(cat.css, chase), dashedLine(height - 3, width), `<g class="chase">${cat.svg}</g>`].join('');
+  return svgDoc({ width, height, label: t.chaseLabel, body });
 }
 
 export function buildBubuMeow(lang) {
@@ -157,12 +110,18 @@ function snores(x, y) {
   return { css, svg };
 }
 
-export function buildBubuFooter(lang) {
+const FOOTER_DESKTOP = Object.freeze({ width: STAGE_WIDTH, height: 200, ground: 36, bubbleX: 24, bubbleY: 24, moonInset: 90, moonSize: 5, note: 12, noteBottom: 13, starsInset: 120 });
+const FOOTER_MOBILE = Object.freeze({ width: 360, height: 250, ground: 40, bubbleX: 16, bubbleY: 16, moonInset: 52, moonSize: 4, note: 10, noteBottom: 16, starsInset: 20 });
+
+export const buildBubuFooter = (lang) => renderFooter(lang, FOOTER_DESKTOP);
+export const buildMobileFooter = (lang) => renderFooter(lang, FOOTER_MOBILE);
+export const buildMobileChase = (lang) => buildBubuChase(lang, FOOTER_MOBILE.width);
+
+function renderFooter(lang, layout) {
   const t = STRINGS[lang];
-  const height = 200;
-  const ground = 36;
+  const { width, height, ground } = layout;
   const cat = frameSize('sleep', 3);
-  const catX = Math.round((STAGE_WIDTH - cat.width) / 2);
+  const catX = Math.round((width - cat.width) / 2);
   const catY = height - ground - cat.height + 8;
   const sleeper = sprite('sleep', catX, catY, { scale: 3, seconds: 3.2, id: 'b-sleep' });
   const zzz = snores(catX + cat.width - 30, catY + 6);
@@ -170,17 +129,17 @@ export function buildBubuFooter(lang) {
   const twinkle = '.tw{animation:tw 2.4s steps(1,end) infinite}@keyframes tw{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.tw{animation:none}}';
   const body = [
     style(sleeper.css, twinkle, zzz.css),
-    `<rect x="1" y="1" width="${STAGE_WIDTH - 2}" height="${height - 2}" fill="#0B1020" stroke="#1B2440" stroke-width="2"/>`,
-    stars(STAGE_WIDTH - 120, height - ground),
-    moon(STAGE_WIDTH - 90, 22, 5),
-    `<rect x="2" y="${height - ground}" width="${STAGE_WIDTH - 4}" height="${ground - 2}" fill="#141B33"/>`,
-    `<rect x="2" y="${height - ground}" width="${STAGE_WIDTH - 4}" height="2" fill="#26304F"/>`,
+    `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" fill="#0B1020" stroke="#1B2440" stroke-width="2"/>`,
+    stars(width - layout.starsInset, height - ground),
+    moon(width - layout.moonInset, 22, layout.moonSize),
+    `<rect x="2" y="${height - ground}" width="${width - 4}" height="${ground - 2}" fill="#141B33"/>`,
+    `<rect x="2" y="${height - ground}" width="${width - 4}" height="2" fill="#26304F"/>`,
     sleeper.svg,
     zzz.svg,
-    bubble(lines, 24, 24, { scale: SCALE, tail: 'downRight' }).svg,
-    text(24, height - 13, t.footerNote, { size: 12, color: '#8B949E', mono: true }),
+    bubble(lines, layout.bubbleX, layout.bubbleY, { scale: SCALE, tail: 'downRight' }).svg,
+    text(layout.bubbleX, height - layout.noteBottom, t.footerNote, { size: layout.note, color: '#8B949E', mono: true }),
   ].join('');
-  return svgDoc({ width: STAGE_WIDTH, height, label: t.footerLabel, body });
+  return svgDoc({ width, height, label: t.footerLabel, body });
 }
 
 export function buildPaw(kind, lang) {

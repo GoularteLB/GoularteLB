@@ -38,6 +38,8 @@
 </p>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-about-m-pt-dark.svg?v=fca0673dff" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-about-m-pt-light.svg?v=8b50f896fe" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-about-pt-dark.svg" />
   <img src="images/title-about-pt-light.svg" width="100%" alt="01 / Sobre" />
 </picture>
@@ -52,26 +54,22 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 </p>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-now-m-pt-dark.svg?v=880ed2767a" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-now-m-pt-light.svg?v=ef10e5c8a9" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-now-pt-dark.svg" />
   <img src="images/title-now-pt-light.svg" width="100%" alt="02 / Agora" />
 </picture>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/quest-1-pt-dark.svg?v=90961734a5" />
-    <img src="images/desk/quest-1-pt-light.svg?v=e7df48302a" width="280" alt="Quest: Pós em Data Warehouse e BI, estudando. Em andamento." />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/quest-2-pt-dark.svg?v=65803bab80" />
-    <img src="images/desk/quest-2-pt-light.svg?v=3c45409d95" width="280" alt="Quest: Orquestração de processos com Camunda 8, BPMN + DMN. Em andamento." />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/quest-3-pt-dark.svg?v=5330587e48" />
-    <img src="images/desk/quest-3-pt-light.svg?v=e356bb5198" width="280" alt="Quest: Ingestão de CSVs de 5 milhões de linhas com Spring Boot e PostgreSQL. Em andamento. O Bubu está deitado em cima: reservado." />
-  </picture>
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/quests-m-pt-dark.svg?v=28f11b291a" />
+  <source media="(max-width: 600px)" srcset="images/desk/quests-m-pt-light.svg?v=de81583754" />
+  <source media="(prefers-color-scheme: dark)" srcset="images/desk/quests-pt-dark.svg?v=b57418751a" />
+  <img src="images/desk/quests-pt-light.svg?v=5cc99fd192" width="100%" alt="Quests em andamento: Pós em Data Warehouse e BI; Orquestração de processos com Camunda 8; Ingestão de CSVs de 5 milhões de linhas com Spring Boot e PostgreSQL. O Bubu está deitado na última: reservado." />
+</picture>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-work-m-pt-dark.svg?v=ebd4971fd3" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-work-m-pt-light.svg?v=12413de8e6" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-work-pt-dark.svg" />
   <img src="images/title-work-pt-light.svg" width="100%" alt="03 / Projetos" />
 </picture>
@@ -79,23 +77,25 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-zh-pt-dark.svg?v=ad32d9c182" />
-    <img src="images/desk/project-zh-pt-light.svg?v=dfb6a62612" width="49%" alt="ZH Solution ONE: plataforma de monitoramento de sensores de NOx e eficiência catalítica. Projeto de cliente, privado." />
+    <img src="images/desk/project-zh-pt-light.svg?v=dfb6a62612" width="412" alt="ZH Solution ONE: plataforma de monitoramento de sensores de NOx e eficiência catalítica. Projeto de cliente, privado." />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-daf-pt-dark.svg?v=311278c128" />
-    <img src="images/desk/project-daf-pt-light.svg?v=9adfbe6805" width="49%" alt="DAF: status em tempo real de caminhões e seus equipamentos de emissão. Projeto de cliente, privado." />
+    <img src="images/desk/project-daf-pt-light.svg?v=9adfbe6805" width="412" alt="DAF: status em tempo real de caminhões e seus equipamentos de emissão. Projeto de cliente, privado." />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-artif-pt-dark.svg?v=6f2c339e92" />
-    <img src="images/desk/project-artif-pt-light.svg?v=a90911a9b0" width="49%" alt="Artif: assistente de IA humanizado para atendimento de ortodontia. Projeto de cliente, privado." />
+    <img src="images/desk/project-artif-pt-light.svg?v=a90911a9b0" width="412" alt="Artif: assistente de IA humanizado para atendimento de ortodontia. Projeto de cliente, privado." />
   </picture>
   <a href="https://github.com/GoularteLB/ControleVacina"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/project-vaccine-pt-dark.svg?v=52380fdf9b" />
-    <img src="images/desk/project-vaccine-pt-light.svg?v=01267f90fb" width="49%" alt="Controle de Vacinas: projeto de extensão que gerencia registros de vacinação. Ver código." />
+    <img src="images/desk/project-vaccine-pt-light.svg?v=01267f90fb" width="412" alt="Controle de Vacinas: projeto de extensão que gerencia registros de vacinação. Ver código." />
   </picture></a>
 </p>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-certs-m-pt-dark.svg?v=d9a557e2a3" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-certs-m-pt-light.svg?v=2fb2db6360" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-certs-pt-dark.svg" />
   <img src="images/title-certs-pt-light.svg" width="100%" alt="04 / Certificações" />
 </picture>
@@ -103,19 +103,21 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 <p align="center">
   <a href="https://academy.camunda.com/path/c8-lp-developer"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-bpmn-pt-dark.svg?v=ab6c0c8c55" />
-    <img src="images/desk/achievement-bpmn-pt-light.svg?v=3192617668" width="49%" alt="Conquista desbloqueada: Camunda 8 BPMN 2.0, conhecimento de desenvolvedor" />
+    <img src="images/desk/achievement-bpmn-pt-light.svg?v=3192617668" width="412" alt="Conquista desbloqueada: Camunda 8 BPMN 2.0, conhecimento de desenvolvedor" />
   </picture></a>
   <a href="https://academy.camunda.com/path/dmn-lp"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-dmn-pt-dark.svg?v=bdc3cf5713" />
-    <img src="images/desk/achievement-dmn-pt-light.svg?v=5d5011735d" width="49%" alt="Conquista desbloqueada: Camunda 8 DMN, conhecimento em DMN" />
+    <img src="images/desk/achievement-dmn-pt-light.svg?v=5d5011735d" width="412" alt="Conquista desbloqueada: Camunda 8 DMN, conhecimento em DMN" />
   </picture></a>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/desk/achievement-secret-pt-dark.svg?v=b262407760" />
-    <img src="images/desk/achievement-secret-pt-light.svg?v=7932a1ccd9" width="49%" alt="Conquista secreta: Mestre da Soneca, Bubu, invicto desde sempre" />
+    <img src="images/desk/achievement-secret-pt-light.svg?v=7932a1ccd9" width="412" alt="Conquista secreta: Mestre da Soneca, Bubu, invicto desde sempre" />
   </picture>
 </p>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-activity-m-pt-dark.svg?v=643652e309" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-activity-m-pt-light.svg?v=ebbb3aa4a0" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-activity-pt-dark.svg" />
   <img src="images/title-activity-pt-light.svg" width="100%" alt="05 / Atividade" />
 </picture>
@@ -125,15 +127,23 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
   <img src="https://raw.githubusercontent.com/GoularteLB/GoularteLB/output/snake-light.svg" width="100%" alt="Uma cobra comendo meu gráfico de contribuições do GitHub" />
 </picture>
 
-<img src="images/desk/bubu-chase-pt.svg?v=e22423feb5" width="100%" alt="O gato Bubu correndo atrás da cobra que come o gráfico de contribuições" />
+<picture>
+  <source media="(max-width: 600px)" srcset="images/desk/bubu-chase-m-pt.svg?v=eb9d0b7fa1" />
+  <img src="images/desk/bubu-chase-pt.svg?v=e22423feb5" width="100%" alt="O gato Bubu correndo atrás da cobra que come o gráfico de contribuições" />
+</picture>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/desk/title-contact-m-pt-dark.svg?v=19cc6ff2d1" />
+  <source media="(max-width: 600px)" srcset="images/desk/title-contact-m-pt-light.svg?v=664770a17f" />
   <source media="(prefers-color-scheme: dark)" srcset="images/title-contact-pt-dark.svg" />
   <img src="images/title-contact-pt-light.svg" width="100%" alt="06 / Bora conversar" />
 </picture>
 
 <p align="center">
-  <img src="images/desk/dialog-pt.svg?v=bc51fb21fc" width="880" alt="Lucas diz: Oi, valeu pela visita! Estou aberto a freelas e trabalho remoto, em português ou inglês. Bora construir algo juntos?" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="images/desk/dialog-m-pt.svg?v=d9799381c8" />
+    <img src="images/desk/dialog-pt.svg?v=bc51fb21fc" width="880" alt="Lucas diz: Oi, valeu pela visita! Estou aberto a freelas e trabalho remoto, em português ou inglês. Bora construir algo juntos?" />
+  </picture>
 </p>
 
 <p align="right">
@@ -147,7 +157,10 @@ Software Engineer com **4+ anos** de mercado, construindo backends em **Java** e
 </p>
 
 <p align="center">
-  <img src="images/desk/bubu-footer-pt.svg?v=11966f4895" width="880" alt="Fim da visita. O gato Bubu foi dormir. Ele já tava dormindo." />
+  <picture>
+    <source media="(max-width: 600px)" srcset="images/desk/bubu-footer-m-pt.svg?v=9809e72bdf" />
+    <img src="images/desk/bubu-footer-pt.svg?v=11966f4895" width="880" alt="Fim da visita. O gato Bubu foi dormir. Ele já tava dormindo." />
+  </picture>
 </p>
 
 <p align="center">
