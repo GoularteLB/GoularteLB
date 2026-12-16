@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
+import { decodePng, pngToRects } from './png.mjs';
 
 export const BUBU_DIR = join(import.meta.dirname, '../../images/desk/bubu');
 
@@ -22,12 +23,8 @@ const cache = new Map();
 function loadFrame(name, index) {
   const key = `${name}-${index}`;
   if (!cache.has(key)) {
-    const bytes = readFileSync(join(BUBU_DIR, `${key}.png`));
-    cache.set(key, Object.freeze({
-      uri: `data:image/png;base64,${bytes.toString('base64')}`,
-      width: bytes.readUInt32BE(16),
-      height: bytes.readUInt32BE(20),
-    }));
+    const image = decodePng(readFileSync(join(BUBU_DIR, `${key}.png`)));
+    cache.set(key, Object.freeze({ rects: pngToRects(image), width: image.width, height: image.height }));
   }
   return cache.get(key);
 }
@@ -38,7 +35,7 @@ export function frameSize(name, scale = 1, index = 0) {
 }
 
 const imageTag = (frame, x, y, scale, attrs = '') =>
-  `<image${attrs} x="${x}" y="${y}" width="${frame.width * scale}" height="${frame.height * scale}" href="${frame.uri}"/>`;
+  `<g${attrs} transform="translate(${x} ${y}) scale(${scale})"><g class="px-art" shape-rendering="crispEdges">${frame.rects}</g></g>`;
 
 export function still(name, x, y, { scale = 2, index = 0 } = {}) {
   return imageTag(loadFrame(name, index), x, y, scale);

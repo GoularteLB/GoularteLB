@@ -31,7 +31,7 @@ test('a abertura tem o Bubu respirando e o balão em português', () => {
 test('só a terceira quest tem o Bubu deitado e o balão', () => {
   const files = renderAll(state, day);
   assert.match(files['quest-3-pt-dark.svg'], /reservado/i);
-  assert.match(files['quest-3-dark.svg'], /bubu\/lie-3|data:image\/png/);
+  assert.match(files['quest-3-dark.svg'], /class="px-art"/);
   assert.doesNotMatch(files['quest-1-dark.svg'], /reserved/i);
   assert.match(files['quest-1-pt-light.svg'], /Data Warehouse/);
   assert.notEqual(files['quest-2-dark.svg'], files['quest-2-light.svg']);
@@ -64,4 +64,15 @@ test('a party do cartão acompanha a noite e o humor do Bubu', () => {
   assert.match(renderAll(state, night)['card-dark.svg'], /Bubu is sleeping/);
   assert.match(renderAll(pet(state, 'treat', day), day)['card-pt-dark.svg'], /Bubu está comendo/);
   assert.match(renderAll(pet(state, 'pet', day), night)['card-dark.svg'], /Bubu is sleeping/);
+});
+
+test('o Bubu é desenhado em vetor pra não embaçar em nenhuma escala', () => {
+  const files = renderAll(state, day);
+  ['bubu-intro.svg', 'bubu-chase.svg', 'bubu-meow.svg', 'bubu-footer.svg', 'paw-pet.svg', 'quest-3-dark.svg', 'achievement-secret-dark.svg', 'card-dark.svg']
+    .forEach((name) => {
+      assert.match(files[name], /class="px-art"/, name);
+      assert.match(files[name], /shape-rendering="crispEdges"/, name);
+    });
+  ['bubu-intro.svg', 'bubu-chase.svg', 'bubu-meow.svg', 'bubu-footer.svg', 'paw-pet.svg', 'quest-3-dark.svg', 'achievement-secret-dark.svg']
+    .forEach((name) => assert.doesNotMatch(files[name], /data:image\/png/, name));
 });
