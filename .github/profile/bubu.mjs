@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
-import { decodePng, pngToRects } from './png.mjs';
 
 export const BUBU_DIR = join(import.meta.dirname, '../../images/desk/bubu');
 
@@ -17,14 +16,21 @@ const LINE_GAP = 4;
 const BUBBLE_PAD = 10;
 const SHADOW = 3;
 const TAIL = 8;
+const DENSITY = Object.freeze({ sleep: 6 });
+const DEFAULT_DENSITY = 4;
 
 const cache = new Map();
 
 function loadFrame(name, index) {
   const key = `${name}-${index}`;
   if (!cache.has(key)) {
-    const image = decodePng(readFileSync(join(BUBU_DIR, `${key}.png`)));
-    cache.set(key, Object.freeze({ rects: pngToRects(image), width: image.width, height: image.height }));
+    const bytes = readFileSync(join(BUBU_DIR, `${key}.png`));
+    const density = DENSITY[name] ?? DEFAULT_DENSITY;
+    cache.set(key, Object.freeze({
+      uri: `data:image/png;base64,${bytes.toString('base64')}`,
+      width: bytes.readUInt32BE(16) / density,
+      height: bytes.readUInt32BE(20) / density,
+    }));
   }
   return cache.get(key);
 }
@@ -35,7 +41,7 @@ export function frameSize(name, scale = 1, index = 0) {
 }
 
 const imageTag = (frame, x, y, scale, attrs = '') =>
-  `<g${attrs} transform="translate(${x} ${y}) scale(${scale})"><g class="px-art" shape-rendering="crispEdges">${frame.rects}</g></g>`;
+  `<image${attrs} x="${x}" y="${y}" width="${frame.width * scale}" height="${frame.height * scale}" href="${frame.uri}"/>`;
 
 export function still(name, x, y, { scale = 2, index = 0 } = {}) {
   return imageTag(loadFrame(name, index), x, y, scale);
@@ -94,4 +100,3 @@ export function bubble(lines, x, y, { scale = 2, tail = 'left' } = {}) {
   return { svg, width, height };
 }
 
-export const PIXEL_STYLE = 'image{image-rendering:pixelated;image-rendering:crisp-edges}';

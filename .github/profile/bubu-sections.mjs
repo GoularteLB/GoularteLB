@@ -1,6 +1,6 @@
 import { STRINGS } from './i18n.mjs';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
-import { BLUSH, CREAM, INK, PIXEL_STYLE, bubble, bubbleSize, frameSize, sprite, still } from './bubu.mjs';
+import { BLUSH, CREAM, INK, bubble, bubbleSize, frameSize, sprite, still } from './bubu.mjs';
 import { MONO, PALETTES, SANS, esc, svgDoc } from './theme.mjs';
 
 const SCALE = 2;
@@ -21,7 +21,7 @@ const SECRET_COLORS = Object.freeze({
 const text = (x, y, value, { size, color, weight = 400, mono = false }) =>
   `<text x="${x}" y="${y}" font-family="${esc(mono ? MONO : SANS)}" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(value)}</text>`;
 
-const style = (...rules) => `<style>${PIXEL_STYLE}${rules.join('')}</style>`;
+const style = (...rules) => `<style>${rules.join('')}</style>`;
 
 const dashedLine = (y, width, color = '#8B949E') =>
   Array.from({ length: Math.ceil(width / 10) }, (_, index) =>

@@ -1,4 +1,4 @@
-import { BLUSH, CREAM, INK, PIXEL_STYLE, frameSize, still } from './bubu.mjs';
+import { BLUSH, CREAM, INK, frameSize, still } from './bubu.mjs';
 import { STRINGS } from './i18n.mjs';
 import { pixelTextWidth, scaledPixelText } from './pixel-font.mjs';
 import { MONO, PALETTES, SANS, esc, svgDoc, textWidth } from './theme.mjs';
@@ -112,7 +112,7 @@ export function buildCard({ theme, lang = 'en', level, xp, progress, next, toolL
     menuWindow({ level, xp, progress, next, night }, palette, t),
     party(bubuMood, theme, palette, t),
   ].join('');
-  const style = `<style>${PIXEL_STYLE}` + '.tip{animation:tip 1s steps(2,end) infinite}@keyframes tip{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.tip{animation:none}}</style>';
+  const style = '<style>.tip{animation:tip 1s steps(2,end) infinite}@keyframes tip{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.tip{animation:none}}</style>';
   const status = night ? t.statusNight : t.statusDay(toolLabel);
   return svgDoc({
     width: WIDTH,
