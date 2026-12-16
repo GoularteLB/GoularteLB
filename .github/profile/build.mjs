@@ -2,12 +2,13 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBubuChase, buildBubuFooter, buildBubuIntro, buildBubuMeow, buildPaw, buildQuest, buildSecretAchievement } from './bubu-sections.mjs';
 import { buildCard } from './card.mjs';
 import { SCENE_SCALE, buildDesk, sceneFor } from './desk.mjs';
 import { CHOICES, buildChoice, buildDialog } from './dialog.mjs';
 import { LANGS, fileFor } from './i18n.mjs';
 import { ACHIEVEMENTS, PROJECTS, buildAchievement, buildLangButton, buildPractices, buildProject, buildTrainHint } from './sections.mjs';
-import { LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, progressOf, totalXp, xpToNext } from './state.mjs';
+import { BUBU_MOODS, LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, moodAt, progressOf, totalXp, xpToNext } from './state.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const STATE_PATH = join(ROOT, '.github/profile/state.json');
@@ -27,6 +28,7 @@ export function stampReadme(readme, files, sceneWidth) {
 export const sceneWidthFor = (now) => sceneFor(now).width * SCENE_SCALE;
 
 const THEMES = ['dark', 'light'];
+const QUEST_COUNT = 3;
 const themed = (name, lang, render) => Object.fromEntries(THEMES.map((theme) => [fileFor(name, lang, theme), render(theme)]));
 
 function renderLang(lang, stats) {
@@ -39,13 +41,29 @@ function renderLang(lang, stats) {
     ...Object.assign({}, ...PROJECTS.map((project) => themed(`project-${project.id}`, lang, (theme) => buildProject(project, theme, lang)))),
     ...Object.assign({}, ...ACHIEVEMENTS.map((item) =>
       themed(`achievement-${item.id}`, lang, (theme) => buildAchievement(item, theme, join(ROOT, 'images', item.badge), lang)))),
+    ...renderBubu(lang),
   };
 }
+
+function renderBubu(lang) {
+  return {
+    [fileFor('bubu-intro', lang)]: buildBubuIntro(lang),
+    [fileFor('bubu-chase', lang)]: buildBubuChase(lang),
+    [fileFor('bubu-meow', lang)]: buildBubuMeow(lang),
+    [fileFor('bubu-footer', lang)]: buildBubuFooter(lang),
+    ...Object.fromEntries(BUBU_MOODS.map((mood) => [fileFor(`paw-${mood}`, lang), buildPaw(mood, lang)])),
+    ...themed('achievement-secret', lang, (theme) => buildSecretAchievement(theme, lang)),
+    ...Object.assign({}, ...Array.from({ length: QUEST_COUNT }, (_, index) =>
+      themed(`quest-${index + 1}`, lang, (theme) => buildQuest(index, theme, lang)))),
+  };
+}
+
+export const bubuMoodAt = (state, now) => (isNight(now) ? 'sleep' : moodAt(state, now) ?? 'idle');
 
 export function renderAll(state, now) {
   const night = isNight(now);
   const toolLabel = TOOLS[state.current];
-  const stats = { level: LEVEL, xp: totalXp(state), progress: progressOf(state), next: xpToNext(state), toolLabel, night };
+  const stats = { level: LEVEL, xp: totalXp(state), progress: progressOf(state), next: xpToNext(state), toolLabel, night, bubuMood: bubuMoodAt(state, now) };
   return {
     'scene.svg': buildDesk({ assetsDir: ASSETS_DIR, scene: sceneFor(now), toolLabel, gain: XP_PER_TRAIN, night }),
     ...Object.fromEntries(CHOICES.map((choice) => [`choice-${choice.id}.svg`, buildChoice(choice)])),
