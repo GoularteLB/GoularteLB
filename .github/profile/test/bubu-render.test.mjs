@@ -14,7 +14,7 @@ test('gera todas as aparições do Bubu nos dois idiomas', () => {
     assert.ok(`${name}.svg` in files, name);
     assert.ok(`${name}-pt.svg` in files, `${name}-pt`);
   });
-  ['quest-1', 'quest-2', 'quest-3', 'achievement-secret'].forEach((name) =>
+  ['quests', 'achievement-secret'].forEach((name) =>
     ['dark', 'light'].forEach((theme) => {
       assert.ok(`${name}-${theme}.svg` in files, `${name}-${theme}`);
       assert.ok(`${name}-pt-${theme}.svg` in files, `${name}-pt-${theme}`);
@@ -28,20 +28,20 @@ test('a abertura tem o Bubu respirando e o balão em português', () => {
   assert.equal(files['bubu-intro.svg'].match(/class="b-idle /g).length, 4);
 });
 
-test('só a terceira quest tem o Bubu deitado e o balão', () => {
+test('o Bubu fica deitado só em cima da terceira quest', () => {
   const files = renderAll(state, day);
-  assert.match(files['quest-3-pt-dark.svg'], /reservado/i);
-  assert.match(files['quest-3-dark.svg'], /data:image\/png/);
-  assert.doesNotMatch(files['quest-1-dark.svg'], /reserved/i);
-  assert.match(files['quest-1-pt-light.svg'], /Data Warehouse/);
-  assert.notEqual(files['quest-2-dark.svg'], files['quest-2-light.svg']);
+  const label = files['quests-pt-dark.svg'].match(/aria-label="([^"]*)"/)[1];
+  assert.equal(label.match(/reservado/gi).length, 1);
+  assert.ok(label.indexOf('reservado') > label.indexOf('Ingestão de CSVs'));
+  assert.match(files['quests-light.svg'], /Data Warehouse/);
+  assert.notEqual(files['quests-dark.svg'], files['quests-light.svg']);
 });
 
 test('o Bubu corre só na faixa da atividade', () => {
   const files = renderAll(state, day);
   assert.match(files['bubu-chase.svg'], /@keyframes chase/);
   Object.entries(files)
-    .filter(([name]) => name !== 'bubu-chase.svg' && name !== 'bubu-chase-pt.svg')
+    .filter(([name]) => !name.startsWith('bubu-chase'))
     .forEach(([name, svg]) => assert.doesNotMatch(svg, /@keyframes chase/, name));
 });
 
@@ -68,7 +68,7 @@ test('a party do cartão acompanha a noite e o humor do Bubu', () => {
 
 test('o Bubu usa frames em alta densidade pra ficar nítido em qualquer tela', () => {
   const files = renderAll(state, day);
-  ['bubu-intro.svg', 'bubu-chase.svg', 'bubu-meow.svg', 'bubu-footer.svg', 'paw-pet.svg', 'quest-3-dark.svg', 'achievement-secret-dark.svg', 'card-dark.svg']
+  ['bubu-intro.svg', 'bubu-chase.svg', 'bubu-meow.svg', 'bubu-footer.svg', 'paw-pet.svg', 'quests-dark.svg', 'achievement-secret-dark.svg', 'card-dark.svg']
     .forEach((name) => {
       const images = [...files[name].matchAll(/<image[^>]* width="([\d.]+)"[^>]*href="data:image\/png;base64,([^"]+)"/g)];
       assert.ok(images.length > 0, name);

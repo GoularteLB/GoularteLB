@@ -2,11 +2,13 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildBubuChase, buildBubuFooter, buildBubuIntro, buildBubuMeow, buildPaw, buildQuest, buildSecretAchievement } from './bubu-sections.mjs';
+import { buildBubuChase, buildBubuFooter, buildBubuIntro, buildBubuMeow, buildMobileChase, buildMobileFooter, buildPaw, buildSecretAchievement } from './bubu-sections.mjs';
 import { buildCard } from './card.mjs';
 import { SCENE_SCALE, buildDesk, sceneFor } from './desk.mjs';
-import { CHOICES, buildChoice, buildDialog } from './dialog.mjs';
+import { CHOICES, buildChoice, buildDialog, buildMobileDialog } from './dialog.mjs';
 import { LANGS, fileFor } from './i18n.mjs';
+import { SECTION_IDS, buildMobileTitle } from './mobile.mjs';
+import { buildQuestLog, buildQuestRow } from './quests.mjs';
 import { ACHIEVEMENTS, PROJECTS, buildAchievement, buildLangButton, buildPractices, buildProject, buildTrainHint } from './sections.mjs';
 import { BUBU_MOODS, LEVEL, TOOLS, XP_PER_TRAIN, isNight, loadState, moodAt, progressOf, totalXp, xpToNext } from './state.mjs';
 
@@ -28,7 +30,6 @@ export function stampReadme(readme, files, sceneWidth) {
 export const sceneWidthFor = (now) => sceneFor(now).width * SCENE_SCALE;
 
 const THEMES = ['dark', 'light'];
-const QUEST_COUNT = 3;
 const themed = (name, lang, render) => Object.fromEntries(THEMES.map((theme) => [fileFor(name, lang, theme), render(theme)]));
 
 function renderLang(lang, stats) {
@@ -42,6 +43,18 @@ function renderLang(lang, stats) {
     ...Object.assign({}, ...ACHIEVEMENTS.map((item) =>
       themed(`achievement-${item.id}`, lang, (theme) => buildAchievement(item, theme, join(ROOT, 'images', item.badge), lang)))),
     ...renderBubu(lang),
+    ...renderMobile(lang),
+  };
+}
+
+function renderMobile(lang) {
+  const portraitDir = join(ASSETS_DIR, 'portrait');
+  return {
+    ...Object.assign({}, ...SECTION_IDS.map((id) => themed(`title-${id}-m`, lang, (theme) => buildMobileTitle(id, theme, lang)))),
+    ...themed('quests-m', lang, (theme) => buildQuestLog(theme, lang)),
+    [fileFor('bubu-chase-m', lang)]: buildMobileChase(lang),
+    [fileFor('bubu-footer-m', lang)]: buildMobileFooter(lang),
+    [fileFor('dialog-m', lang)]: buildMobileDialog({ portraitDir, lang }),
   };
 }
 
@@ -53,8 +66,7 @@ function renderBubu(lang) {
     [fileFor('bubu-footer', lang)]: buildBubuFooter(lang),
     ...Object.fromEntries(BUBU_MOODS.map((mood) => [fileFor(`paw-${mood}`, lang), buildPaw(mood, lang)])),
     ...themed('achievement-secret', lang, (theme) => buildSecretAchievement(theme, lang)),
-    ...Object.assign({}, ...Array.from({ length: QUEST_COUNT }, (_, index) =>
-      themed(`quest-${index + 1}`, lang, (theme) => buildQuest(index, theme, lang)))),
+    ...themed('quests', lang, (theme) => buildQuestRow(theme, lang)),
   };
 }
 

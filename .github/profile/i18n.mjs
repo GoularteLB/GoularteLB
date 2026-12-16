@@ -52,6 +52,7 @@ export const STRINGS = Object.freeze({
     footerLabel: 'End of the tour. Bubu the cat went to sleep. He was already asleep.',
     paw: { pet: 'PET', treat: 'TREAT' },
     pawLabel: { pet: 'Pet Bubu', treat: 'Give Bubu a treat' },
+    sections: { about: 'About', now: 'Right now', work: 'Selected work', certs: 'Certifications', activity: 'Activity', contact: "Let's talk" },
   },
   pt: {
     tagline: 'Backends Java e C#, guiados por DDD e testes.',
@@ -104,6 +105,7 @@ export const STRINGS = Object.freeze({
     footerLabel: 'Fim da visita. O gato Bubu foi dormir. Ele já tava dormindo.',
     paw: { pet: 'CARINHO', treat: 'SACHÊ' },
     pawLabel: { pet: 'Fazer carinho no Bubu', treat: 'Dar um sachê pro Bubu' },
+    sections: { about: 'Sobre', now: 'Agora', work: 'Projetos', certs: 'Certificações', activity: 'Atividade', contact: 'Bora conversar' },
   },
 });
 
