@@ -9,8 +9,8 @@
 <p align="center">
   <img src="images/desk/scene.svg?v=1abebb61b5" width="388" alt="Pixel art Lucas at his computer desk" />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/desk/card-dark.svg?v=62c0656de3" />
-    <img src="images/desk/card-light.svg?v=11f21c0483" width="440" alt="Lucas Goularte, Software Engineer. Java and C# backends, driven by DDD and tests." />
+    <source media="(prefers-color-scheme: dark)" srcset="images/desk/card-dark.svg?v=7d358eaa9c" />
+    <img src="images/desk/card-light.svg?v=3ed68aca21" width="440" alt="Lucas Goularte, Software Engineer. Java and C# backends, driven by DDD and tests." />
   </picture>
 </p>
 
